@@ -12,8 +12,11 @@
     BOOTSTRAP (same as index.html)
     Runs before anything is painted: adds the "js" class and locks scrolling behind the preloader.
     This is the only inline script; it has to be inline to run this early.
+    data-cfasync="false" on every script: Cloudflare's Rocket Loader would
+    otherwise hold scripts back until after the first paint, so the page
+    flashed once without the preloader (the grey navbar logo).
   -->
-  <script>
+  <script data-cfasync="false">
     (function () {
       var root = document.documentElement;
       root.classList.add('js', 'is-loading');
@@ -36,8 +39,8 @@
   <link rel="stylesheet" href="css/case-study.css?v=20261129">
   <!-- main.js = shared behaviour (navbar, preloader, entrance animations).
        case-study.js = this page's carousels, side menu, videos and lightbox. -->
-  <script src="js/main.js?v=20261129" defer></script>
-  <script src="js/case-study.js?v=20261129" defer></script>
+  <script src="js/main.js?v=20261129" defer data-cfasync="false"></script>
+  <script src="js/case-study.js?v=20261129" defer data-cfasync="false"></script>
 </head>
 
 <body>

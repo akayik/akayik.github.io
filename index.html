@@ -13,8 +13,11 @@
     Runs before anything is painted. It adds the "js" class, which lets the CSS hide things that JavaScript will animate in
     (if JavaScript is off, everything simply stays visible).
     This is the only inline script; it has to be inline to run this early.
+    data-cfasync="false" on every script: Cloudflare's Rocket Loader would
+    otherwise hold scripts back until after the first paint, so the page
+    flashed once without the preloader (the grey navbar logo).
   -->
-  <script>
+  <script data-cfasync="false">
     (function () {
       var root = document.documentElement;
       root.classList.add('js', 'is-loading');
@@ -32,8 +35,8 @@
        those files change, so browsers fetch the new versions. -->
   <link rel="stylesheet" href="css/tokens.css?v=20261129">
   <link rel="stylesheet" href="css/main.css?v=20261129">
-  <script src="js/lens-flare.js?v=20261129" defer></script>
-  <script src="js/main.js?v=20261129" defer></script>
+  <script src="js/lens-flare.js?v=20261129" defer data-cfasync="false"></script>
+  <script src="js/main.js?v=20261129" defer data-cfasync="false"></script>
 </head>
 
 <body>
