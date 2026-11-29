@@ -598,6 +598,45 @@ html[data-hero="in"] .navbar:not(:has(:focus-visible)) {
   font-weight: var(--weight-extrabold);
   color: var(--text-on-hero);
 }
+/* ---- Cycling word ("digital solutions / interfaces / …") ----
+   A one-line "slot window": all words share one grid cell (so the window
+   is as wide as the longest word; it ends the line, so that never shows).
+   The current word rests in place; the next one glides up in from below
+   while the old one glides up and out, both fading, with the same easing
+   as the intro. clip-path (not overflow) cuts the window, so the word
+   still sits on the text's baseline; the extra padding stops ascenders
+   and descenders from being cut. Phones: only the first word. */
+.hero-words {
+  display: inline-grid;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+  clip-path: inset(0 -0.5em);
+}
+/* The old word fades out quickly; the new one starts fading in a beat later,
+   so the two never compete. Both glide the same short distance. */
+.hero-words__word {
+  grid-area: 1 / 1;
+  justify-self: start;
+  opacity: 0;
+  translate: 0 0.6em;                 /* waiting below */
+  transition:
+    opacity calc(var(--word-change, 0.9s) * 0.6) ease calc(var(--word-change, 0.9s) * 0.3),
+    translate var(--word-change, 0.9s) var(--ease-out);
+}
+.hero-words__word.is-current { opacity: 1; translate: none; }
+.hero-words__word.is-leaving {
+  opacity: 0;
+  translate: 0 -0.6em;
+  transition:
+    opacity calc(var(--word-change, 0.9s) * 0.45) ease,
+    translate var(--word-change, 0.9s) var(--ease-in-out);
+}
+/* Back to the waiting spot without being seen */
+.hero-words__word.is-reset { transition: none; }
+@media (max-width: 47.999rem) {
+  .hero-words__word:not(.is-current) { display: none; }
+}
+
 /* The mockup's line break ("…digital solutions / that feel like art"),
    from medium screens up. Phones wrap naturally. */
 .hero-card__break { display: none; }
@@ -1321,4 +1360,7 @@ html.js .cs-card[data-reveal].is-revealed { transform: none; }
   /* Landing: the blue fades away instead of settling; the hero text simply appears */
   .preloader--hero .preloader__panel--front { transition: opacity 0.4s ease; }
   html.js .hero-card [data-intro] { translate: none; transition: opacity 0.4s ease; }
+  /* The cycling word crossfades in place */
+  .hero-words__word,
+  .hero-words__word.is-leaving { translate: none; }
 }

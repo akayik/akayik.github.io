@@ -12,7 +12,8 @@
    Everything below them is the machinery:
      3.  Helpers
      4.  Navbar + gradual blur on scroll
-     5.  Hero card: shrink on scroll + lens flare size + the rest card's sun
+     5.  Hero card: shrink on scroll, lens flare size, the rest card's sun,
+         the cycling word in the title
      6.  3D tilt on hover (case studies + tool stack)
      7.  "See More" / "See Less" (experience, case studies list)
      8.  Testimonials slider
@@ -55,6 +56,14 @@ const HERO = {
     bloom: 1800,        // the sun blooming (glow, then rays, then ghosts)
     textAfter: 600,     // the texts start this long after the bloom starts
     textStagger: 140,   // between logo, greeting, title and paragraph
+  },
+
+  // The cycling word in the title (the words themselves are data-words on
+  // #hero-words in index.html). Tablets and desktop only; phones keep the first.
+  words: {
+    startAfter: 2500,   // after the texts start rising
+    hold: 3000,         // each word stays this long
+    change: 900,        // the glide from one word to the next
   },
 
   // Flare sizes are a share of the card's width. On tall, narrow screens
@@ -260,7 +269,83 @@ const events = new EventTarget();
 
 
 /* ---------------------------------------------------------------------
-   5c. REST CARD: THE SUN BLOOMS WHEN IT COMES INTO VIEW
+   5c. HERO TITLE: THE CYCLING WORD
+   "I make digital ___ that work like art": loops through data-words on
+   tablets and desktop, starting a moment after the intro. Pauses while the
+   hero is off screen or the tab is hidden. Phones keep the first word.
+   Reduced motion: the words crossfade in place (CSS).
+   --------------------------------------------------------------------- */
+(function heroWords() {
+  const box = $("#hero-words");
+  if (!box) return;
+  const W = HERO.words;
+  const words = (box.dataset.words || "").split(",").map((w) => w.trim()).filter(Boolean);
+  if (words.length < 2) return;
+  const mqWide = window.matchMedia("(min-width: 48rem)");
+
+  // One element per word (textContent: the words are text, never markup)
+  box.textContent = "";
+  const els = words.map((w, i) => {
+    const el = document.createElement("span");
+    el.className = "hero-words__word" + (i === 0 ? " is-current" : "");
+    el.textContent = w;
+    box.appendChild(el);
+    return el;
+  });
+  box.style.setProperty("--word-change", W.change + "ms");
+
+  let i = 0, timer = 0, started = false, onScreen = true;
+
+  function show(next) {
+    const prev = els[i];
+    prev.classList.remove("is-current");
+    prev.classList.add("is-leaving");
+    els[next].classList.remove("is-reset", "is-leaving");
+    els[next].classList.add("is-current");
+    i = next;
+    // Once it has left, send the old word back down to wait, unseen
+    setTimeout(() => {
+      prev.classList.add("is-reset");
+      prev.classList.remove("is-leaving");
+    }, W.change);
+  }
+
+  const canRun = () => started && onScreen && !document.hidden && mqWide.matches;
+  function schedule(delay) {
+    clearTimeout(timer);
+    if (!canRun()) return;
+    timer = setTimeout(() => {
+      if (!canRun()) return;
+      show((i + 1) % els.length);
+      schedule(W.hold + W.change);
+    }, delay);
+  }
+
+  // Phones: back to the first word
+  mqWide.addEventListener("change", () => {
+    if (!mqWide.matches && i !== 0) {
+      els.forEach((el) => el.classList.remove("is-current", "is-leaving"));
+      els[0].classList.add("is-current");
+      i = 0;
+    }
+    schedule(W.hold);
+  });
+  document.addEventListener("visibilitychange", () => schedule(W.hold));
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      onScreen = entries[0].isIntersecting;
+      schedule(W.hold);
+    }).observe(box);
+  }
+  events.addEventListener("herotext", () => {
+    started = true;
+    schedule(W.startAfter);
+  });
+})();
+
+
+/* ---------------------------------------------------------------------
+   5d. REST CARD: THE SUN BLOOMS WHEN IT COMES INTO VIEW
    The second flare (end of the landing page) starts dark and blooms the
    first time the card's blue part is on screen. Reduced motion: it is
    simply there.
@@ -474,6 +559,7 @@ function bringBackIntoView(el) {
     const showTexts = () => {
       texts.forEach((t, i) => t.style.setProperty("--intro-delay", reduced ? "0s" : (i * T.textStagger / 1000).toFixed(2) + "s"));
       root.classList.add("hero-text-in");
+      events.dispatchEvent(new Event("herotext"));
     };
 
     if (reduced || !panel || !card) {

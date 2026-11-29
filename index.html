@@ -33,10 +33,10 @@
 
   <!-- Cache-busting: bump ?v= on every CSS/JS link (all 7 pages) whenever
        those files change, so browsers fetch the new versions. -->
-  <link rel="stylesheet" href="css/tokens.css?v=20261129">
-  <link rel="stylesheet" href="css/main.css?v=20261129">
-  <script src="js/lens-flare.js?v=20261129" defer data-cfasync="false"></script>
-  <script src="js/main.js?v=20261129" defer data-cfasync="false"></script>
+  <link rel="stylesheet" href="css/tokens.css?v=20261129b">
+  <link rel="stylesheet" href="css/main.css?v=20261129b">
+  <script src="js/lens-flare.js?v=20261129b" defer data-cfasync="false"></script>
+  <script src="js/main.js?v=20261129b" defer data-cfasync="false"></script>
 </head>
 
 <body>
@@ -173,7 +173,13 @@
           <div class="container hero-card__content">
             <div class="grid">
               <p class="hero-card__greeting" id="hero-greeting" data-intro>Hi there. I’m <strong>Apurba</strong> 👋</p>
-              <h1 class="hero-card__title" id="hero-title" data-intro>I make <span class="hero-card__title-strong">digital solutions</span><br class="hero-card__break"> that work like <span class="hero-card__title-strong">art</span></h1>
+              <!-- The word after "digital" cycles through data-words on tablets and
+                   desktop (js/main.js, 5c); the first word is the one phones show.
+                   Screen readers get the full sentence once (visually-hidden). -->
+              <h1 class="hero-card__title" id="hero-title" data-intro>
+                <span class="visually-hidden">I make digital solutions, interfaces, experiences, products, platforms and tools that work like art</span>
+                <span aria-hidden="true">I make <span class="hero-card__title-strong">digital <span class="hero-words" id="hero-words" data-words="solutions, interfaces, experiences, products, platforms, tools"><span class="hero-words__word is-current">solutions</span></span></span><br class="hero-card__break"> that work like <span class="hero-card__title-strong">art</span></span>
+              </h1>
               <p class="hero-card__text" data-intro>I am a Germany based UX designer. And for the last decade, I’ve taken briefs into the field. I’ve listened to the people who I’m designing for and created products that fit their day. All while making sure that business goals are met along the way.</p>
             </div>
           </div>
@@ -592,7 +598,7 @@
          A long card at content width: the page colour fades into the hero's
          blue, then prayer flags from Nepal blow in the wind, with a second
          lens flare (same layers as the hero's, via layers-from). The sun
-         blooms the first time the card comes into view (js/main.js, 5c).
+         blooms the first time the card comes into view (js/main.js, 5d).
          ========================================================= -->
     <section class="rest" id="rest" aria-label="A place to rest">
       <div class="container">
