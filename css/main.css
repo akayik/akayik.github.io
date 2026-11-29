@@ -239,18 +239,16 @@ strong { font-weight: var(--weight-bold); }
   flex: none;
 }
 
-/* Arrow nudge: plays ONCE each time the link, its card image, or its list row is hovered */
+/* Arrow nudge: plays ONCE each time the link or its list row is hovered */
 @keyframes arrow-nudge {
   0%, 100% { transform: translateX(0); }
   45%      { transform: translateX(var(--space-2)); }
 }
 @media (hover: hover) {
   .cta:hover .cta__label,
-  .cs-card:hover .cta__label,
   .project-item__link:hover .cta__label { background-size: 100% 1px; }
 
   .cta:hover .cta__arrow,
-  .cs-card:hover .cta__arrow,
   .project-item__link:hover .cta__arrow {
     animation: arrow-nudge 0.7s var(--ease-in-out) 1;
   }
@@ -673,80 +671,65 @@ html.js.hero-text-in .hero-card [data-intro] {
 
 /* =====================================================================
    7. FEATURED CASE STUDIES
-   Large: label (col 1) · text (cols 2-6) · image (cols 7-12)
-   Small/medium: image, label, text stacked.
+   Below 80rem: hero image, then tags, title, text, "Case Study", stacked.
+   XL (80rem+): 4 images in a row (6 + 2 + 2 + 2 cols) above the text.
+     The hovered or keyboard-focused image grows to 6 cols, the others
+     shrink to 2 (JS moves .is-active; it stays put when the cursor leaves).
+     Small images are black & white at their own --bw-opacity (set in the HTML).
    ===================================================================== */
 .featured__head { --cols: 12; }
 /* Gap after the hero card = the gap between this section's heading and the
    first case study (smaller than other section gaps). */
 .featured.section { padding-top: var(--section-head-gap); }
 
-/* Whole card is clickable: the "Case Study" link stretches over the card.
-   The image link sits above it so its tilt still follows the mouse.
-   On hover the card gets a rounded Surface/Section background. The padding
-   and the negative margin are always there, so nothing moves on hover:
-   the background reaches a little past the content, the text stays on the grid. */
 .featured__list {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
 }
+
 .cs-card {
-  --card-bleed: var(--space-5);
-  position: relative;
-  row-gap: var(--space-5);
-  align-items: start;
-  margin-inline: calc(-1 * var(--card-bleed));
-  padding: var(--card-bleed);
-  margin-block: calc(-1 * var(--card-bleed));
-  border-radius: calc(var(--radius-image) + var(--space-2));
-  transition: background-color var(--dur-base) ease;
+  /* Column maths for the XL row (cqw = the .container's width) */
+  --col: calc((100cqw - 11 * var(--gutter)) / 12);
+  --shot-wide:   calc(6 * var(--col) + 5 * var(--gutter));
+  --shot-narrow: calc(2 * var(--col) + var(--gutter));
+  --shot-ease:   0.7s var(--ease-out);
+  /* 3px outline in the tag colour at 50% */
+  --shot-outline: color-mix(in srgb, var(--surface-tag) 50%, transparent);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
 }
-.cs-card .cta::after {
+
+.cs-card__gallery { display: flex; }
+
+.cs-card__shot {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  border-radius: var(--radius-image);
+  overflow: hidden;
+}
+/* Only the hero image shows below XL */
+.cs-card__shot:not(:first-child) { display: none; }
+
+.cs-card__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* The outline sits inside the image's edge and is not faded with the image */
+.cs-card__shot::after {
   content: "";
   position: absolute;
   inset: 0;
+  border: 3px solid var(--shot-outline); /* px: fixed stroke, as designed */
   border-radius: inherit;
-}
-.cs-card__media { position: relative; z-index: 1; }
-.cs-card .cta:focus-visible { outline: none; }
-.cs-card:has(.cta:focus-visible) {
-  outline: 2px solid var(--text-primary); /* px: focus ring */
-  outline-offset: 2px;
-}
-@media (hover: hover) {
-  .cs-card:hover { background: var(--surface-section); }
-}
-.cs-card__media,
-.cs-card__label,
-.cs-card__body { grid-column: 1 / -1; }
-
-.cs-card__media {
-  display: block;
-  border-radius: var(--radius-image);
-}
-
-/* 3D tilt on hover (case-study images + tool stack image).
-   JS sets --tilt-x / --tilt-y in degrees while the mouse moves over it. */
-[data-tilt] {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  --tilt-scale: 1;
-  transform: perspective(60rem) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)) scale(var(--tilt-scale));
-  transition: transform 0.6s var(--ease-out);
-  will-change: transform;
-}
-[data-tilt].is-tilting { transition: transform 0.15s linear; }
-.cs-card__media img {
-  width: 100%;
-  border-radius: var(--radius-image);
-}
-
-.cs-card__label {
-  white-space: nowrap;  /* may run into the gutter at 64-80rem, never into the text */
-  font-size: var(--fs-cs-label);
-  line-height: var(--lh-label);
-  color: var(--text-secondary);
+  pointer-events: none;
 }
 
 .cs-card__body {
@@ -754,12 +737,6 @@ html.js.hero-text-in .hero-card [data-intro] {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
-}
-.cs-card__role {
-  font-size: var(--fs-cs-role);
-  font-style: italic;
-  line-height: var(--lh-label);
-  color: var(--text-primary);
 }
 .cs-card__title {
   font-size: var(--fs-cs-title);
@@ -772,25 +749,62 @@ html.js.hero-text-in .hero-card [data-intro] {
   line-height: var(--lh-body);
   color: var(--text-primary);
 }
-.cs-card__metric {
-  font-size: var(--fs-cs-metric);
-  font-weight: var(--weight-bold);
-  line-height: var(--lh-label);
-  color: var(--text-primary);
-}
-.cs-card .cta { margin-top: var(--space-6); }
+.cs-card__cta { margin-top: var(--space-6); }
 
-
+/* ---- XL: the growing image row ---- */
 @media (min-width: 64rem) {
   .featured__head { --cols: 6; }
-
-  .cs-card__label { grid-column: 1;          grid-row: 1; }
-  .cs-card__body  { grid-column: 2 / span 5; grid-row: 1; }
-  .cs-card__media { grid-column: 7 / span 6; grid-row: 1; }
-
   .featured__list { gap: var(--space-9); }
-  .cs-card { --card-bleed: var(--space-6); }
 }
+
+@media (min-width: 80rem) {
+  .cs-card__gallery {
+    gap: var(--gutter);
+    height: calc(var(--shot-wide) * 2 / 3);   /* 3:2 at the wide size */
+  }
+  .cs-card__shot,
+  .cs-card__shot:not(:first-child) {
+    display: block;
+    flex: 0 0 var(--shot-narrow);
+    transition: flex-basis var(--shot-ease);
+  }
+  .cs-card__shot.is-active { flex-basis: var(--shot-wide); }
+
+  .cs-card__shot img {
+    filter: grayscale(1);
+    opacity: var(--bw-opacity, 0.4);
+    transition: filter var(--shot-ease), opacity var(--shot-ease);
+  }
+  .cs-card__shot.is-active img {
+    filter: none;
+    opacity: 1;
+  }
+
+  /* Text under the row: tags · title · text on the left, "Case Study" at the right edge */
+  .cs-card__body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-3);
+    align-items: center;
+  }
+  .cs-card__tags  { grid-column: 1 / span 10; grid-row: 1; }
+  .cs-card__title { grid-column: 1 / span 10; grid-row: 2; }
+  .cs-card__text  { grid-column: 1 / span 8;  grid-row: 3; }
+  .cs-card__cta   { grid-column: 11 / span 2; grid-row: 1; justify-self: end; margin-top: 0; }
+}
+
+/* 3D tilt on hover (tool stack image).
+   JS sets --tilt-x / --tilt-y in degrees while the mouse moves over it. */
+[data-tilt] {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --tilt-scale: 1;
+  transform: perspective(60rem) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)) scale(var(--tilt-scale));
+  transition: transform 0.6s var(--ease-out);
+  will-change: transform;
+}
+[data-tilt].is-tilting { transition: transform 0.15s linear; }
 
 
 /* =====================================================================
@@ -1334,8 +1348,6 @@ html.js [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
 }
-/* The case-study image keeps its own tilt transform once revealed */
-html.js .cs-card[data-reveal].is-revealed { transform: none; }
 
 
 /* =====================================================================
@@ -1355,6 +1367,7 @@ html.js .cs-card[data-reveal].is-revealed { transform: none; }
 
   html.js [data-reveal] { transform: none; transition: opacity 0.3s ease; }
   [data-tilt] { transform: none !important; }
+  .cs-card__shot, .cs-card__shot img { transition-duration: 0.01ms !important; }
   .quote, .quote.is-active, .quote.is-leaving { transform: none; }
   .preloader__bar-fill { animation: none; transform: translateX(50%); }
   /* Landing: the blue fades away instead of settling; the hero text simply appears */

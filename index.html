@@ -6,7 +6,7 @@
   <title>Apurba Neupane · UX Designer</title>
   <meta name="description" content="Apurba Neupane is a UX designer who has been designing for humans since 2016: products, experiences, solutions and brands.">
   <meta name="theme-color" content="#FBFBFB">
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon.svg?v=20261129c" type="image/svg+xml">
 
   <!--
     BOOTSTRAP
@@ -33,10 +33,10 @@
 
   <!-- Cache-busting: bump ?v= on every CSS/JS link (all 7 pages) whenever
        those files change, so browsers fetch the new versions. -->
-  <link rel="stylesheet" href="css/tokens.css?v=20261129b">
-  <link rel="stylesheet" href="css/main.css?v=20261129b">
-  <script src="js/lens-flare.js?v=20261129b" defer data-cfasync="false"></script>
-  <script src="js/main.js?v=20261129b" defer data-cfasync="false"></script>
+  <link rel="stylesheet" href="css/tokens.css?v=20261129c">
+  <link rel="stylesheet" href="css/main.css?v=20261129c">
+  <script src="js/lens-flare.js?v=20261129c" defer data-cfasync="false"></script>
+  <script src="js/main.js?v=20261129c" defer data-cfasync="false"></script>
 </head>
 
 <body>
@@ -189,7 +189,9 @@
 
     <!-- =========================================================
          FEATURED CASE STUDIES
-         Label (1 col) · text (5 cols) · image (6 cols)
+         XL: 4 images (6 + 2 + 2 + 2 cols; hovered/focused one grows) above the text.
+         Below XL: hero image, then the text, stacked.
+         --bw-opacity = opacity of each image while it is small and black & white.
          ========================================================= -->
     <section class="section featured" id="featured" aria-labelledby="featured-title">
       <div class="container">
@@ -200,71 +202,102 @@
 
         <div class="featured__list">
           <!-- CASE STUDY 01 -->
-          <article class="cs-card grid" data-reveal>
-            <a class="cs-card__media" href="case-study-ogb-connect.html" tabindex="-1" aria-hidden="true" data-tilt>
-              <img src="assets/img/CaseStudies/OGBConnect/hero.webp"
-                   width="1440" height="1080" loading="lazy" decoding="async" alt="">
-            </a>
-            <p class="cs-card__label">CS / 01</p>
+          <article class="cs-card" data-reveal>
+            <div class="cs-card__gallery" data-gallery>
+              <a class="cs-card__shot is-active" href="case-study-ogb-connect.html" style="--bw-opacity: 0.4">
+                <img src="assets/img/CaseStudies/OGBConnect/hero.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="OGB Connect case study: lead app on a handheld device">
+              </a>
+              <a class="cs-card__shot" href="case-study-ogb-connect.html" style="--bw-opacity: 0.4">
+                <img src="assets/img/CaseStudies/OGBConnect/screens.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="OGB Connect case study: app screens">
+              </a>
+              <a class="cs-card__shot" href="case-study-ogb-connect.html" style="--bw-opacity: 0.4">
+                <img src="assets/img/CaseStudies/OGBConnect/mvpmobile.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="OGB Connect case study: first mobile version">
+              </a>
+              <a class="cs-card__shot" href="case-study-ogb-connect.html" style="--bw-opacity: 0.4">
+                <img src="assets/img/CaseStudies/OGBConnect/flip1.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="OGB Connect case study: printed desk calendar">
+              </a>
+            </div>
             <div class="cs-card__body">
-              <p class="cs-card__role">Sole UX designer · Rural lead generation</p>
-              <h3 class="cs-card__title">“Sell more pumps” became “capture a lead in 20 seconds.”</h3>
-              <p class="cs-card__text">Field research in Nepal showed that the users were being asked to do too much at once. I designed a redefined work process, an interface that reflected the change, and built online and offline tools that empowered them.</p>
-              <p class="cs-card__metric">27+ → 4 fields · +285% reported leads per pilot branch</p>
-              <ul class="tags">
+              <ul class="tags cs-card__tags">
                 <li class="tag">Field Research</li>
                 <li class="tag">Workflow Design</li>
                 <li class="tag">Mobile</li>
               </ul>
-              <a class="cta" href="case-study-ogb-connect.html">
+              <h3 class="cs-card__title">“Sell more pumps” became “capture a lead in 20 seconds.”</h3>
+              <p class="cs-card__text">How a redesign of a work process based on field research led to a +285% increase in lead generation.</p>
+              <a class="cta cs-card__cta" href="case-study-ogb-connect.html">
                 <span class="cta__label">Case Study</span>
                 <svg class="cta__arrow" viewBox="0 0 40 14" aria-hidden="true"><use href="#arrow"></use></svg>
               </a>
             </div>
           </article>
 
-
           <!-- CASE STUDY 02 -->
-          <article class="cs-card grid" data-reveal>
-            <a class="cs-card__media" href="case-study-angelswing.html" tabindex="-1" aria-hidden="true" data-tilt>
-              <img src="assets/img/CaseStudies/Angelswing/hero.webp"
-                   width="1440" height="1080" loading="lazy" decoding="async" alt="">
-            </a>
-            <p class="cs-card__label">CS / 02</p>
+          <article class="cs-card" data-reveal>
+            <div class="cs-card__gallery" data-gallery>
+              <a class="cs-card__shot is-active" href="case-study-angelswing.html" style="--bw-opacity: 0.4">
+                <img src="assets/img/CaseStudies/Angelswing/hero.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="Angelswing case study: the platform on laptop, tablet and phone">
+              </a>
+              <a class="cs-card__shot" href="case-study-angelswing.html" style="--bw-opacity: 0.3">
+                <img src="assets/img/CaseStudies/Angelswing/notifications.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="Angelswing case study: notifications">
+              </a>
+              <a class="cs-card__shot" href="case-study-angelswing.html" style="--bw-opacity: 0.3">
+                <img src="assets/img/CaseStudies/Angelswing/tagging.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="Angelswing case study: tagging">
+              </a>
+              <a class="cs-card__shot" href="case-study-angelswing.html" style="--bw-opacity: 0.3">
+                <img src="assets/img/CaseStudies/Angelswing/3d1.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="Angelswing case study: 3D view">
+              </a>
+            </div>
             <div class="cs-card__body">
-              <p class="cs-card__role">Sole UX designer · Construction platform</p>
-              <h3 class="cs-card__title">Design that keeps up with a product that never slows down.</h3>
-              <p class="cs-card__text">What happens when the product scales without the principal foundations? I built a design system, structured handover documentations, and changed the sprint structure so that the existing limitations wouldn’t hinder the company’s pace.</p>
-              <p class="cs-card__metric">~70% fewer handoff meetings</p>
-              <ul class="tags">
+              <ul class="tags cs-card__tags">
                 <li class="tag">Design Systems</li>
                 <li class="tag">Pipeline Improvement</li>
               </ul>
-              <a class="cta" href="case-study-angelswing.html">
+              <h3 class="cs-card__title">Design that keeps up with a product that never slows down.</h3>
+              <p class="cs-card__text">How design systems and smoother handovers reduced design handover meetings by 70% all while the product didn’t stop shipping.</p>
+              <a class="cta cs-card__cta" href="case-study-angelswing.html">
                 <span class="cta__label">Case Study</span>
                 <svg class="cta__arrow" viewBox="0 0 40 14" aria-hidden="true"><use href="#arrow"></use></svg>
               </a>
             </div>
           </article>
 
-
           <!-- CASE STUDY 03 -->
-          <article class="cs-card grid" data-reveal>
-            <a class="cs-card__media" href="case-study-off-grid-bazaar.html" tabindex="-1" aria-hidden="true" data-tilt>
-              <img src="assets/img/CaseStudies/OffGridBazaar/hero.webp"
-                   width="1440" height="1080" loading="lazy" decoding="async" alt="">
-            </a>
-            <p class="cs-card__label">CS / 03</p>
+          <article class="cs-card" data-reveal>
+            <div class="cs-card__gallery" data-gallery>
+              <a class="cs-card__shot is-active" href="case-study-off-grid-bazaar.html" style="--bw-opacity: 0.3">
+                <img src="assets/img/CaseStudies/OffGridBazaar/hero.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="Off Grid Bazaar case study: the dashboard on a laptop">
+              </a>
+              <a class="cs-card__shot" href="case-study-off-grid-bazaar.html" style="--bw-opacity: 0.4">
+                <img src="assets/img/CaseStudies/OffGridBazaar/formsag.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="Off Grid Bazaar case study: forms">
+              </a>
+              <a class="cs-card__shot" href="case-study-off-grid-bazaar.html" style="--bw-opacity: 0.4">
+                <img src="assets/img/CaseStudies/OffGridBazaar/realtimeonsite.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="Off Grid Bazaar case study: real-time on-site data">
+              </a>
+              <a class="cs-card__shot" href="case-study-off-grid-bazaar.html" style="--bw-opacity: 0.4">
+                <img src="assets/img/CaseStudies/OffGridBazaar/ui-elements.webp"
+                     width="1440" height="1080" loading="lazy" decoding="async" alt="Off Grid Bazaar case study: UI elements">
+              </a>
+            </div>
             <div class="cs-card__body">
-              <p class="cs-card__role">Sole UX designer · Gov. IoT platform</p>
-              <h3 class="cs-card__title">From pump dashboard to project platform.</h3>
-              <p class="cs-card__text">A request to monitor solar pumps for a government agency became a lightweight platform connecting thousands of project records to live pump data, by negotiating what the first version should include and what could wait.</p>
-              <p class="cs-card__metric">300+ systems at launch · ~1,500 projects to date</p>
-              <ul class="tags">
+              <ul class="tags cs-card__tags">
                 <li class="tag">Product Design</li>
                 <li class="tag">Stakeholder Management</li>
               </ul>
-              <a class="cta" href="case-study-off-grid-bazaar.html">
+              <h3 class="cs-card__title">From pump dashboard to a project platform.</h3>
+              <p class="cs-card__text">How scope creep led to a simple pump dashboard evolving into a government platform that manages more than 1500 projects to date and how I managed to keep the whole thing from imploding.</p>
+              <a class="cta cs-card__cta" href="case-study-off-grid-bazaar.html">
                 <span class="cta__label">Case Study</span>
                 <svg class="cta__arrow" viewBox="0 0 40 14" aria-hidden="true"><use href="#arrow"></use></svg>
               </a>

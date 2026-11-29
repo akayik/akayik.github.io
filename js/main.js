@@ -14,7 +14,7 @@
      4.  Navbar + gradual blur on scroll
      5.  Hero card: shrink on scroll, lens flare size, the rest card's sun,
          the cycling word in the title
-     6.  3D tilt on hover (case studies + tool stack)
+     6.  3D tilt on hover (tool stack) + featured case study image rows
      7.  "See More" / "See Less" (experience, case studies list)
      8.  Testimonials slider
      9.  Entrance animations
@@ -35,8 +35,13 @@ const SETTINGS = {
   // Navbar hides only after scrolling down this far (px)
   navHideAfter: 80,
 
-  // Case study image tilt: maximum angle in degrees
+  // Tool stack image tilt: maximum angle in degrees
   tiltMax: 5,
+
+  // Featured case studies (XL): wait this long (ms) after the cursor lands on
+  // an image before it grows, so sweeping across a row doesn't flicker.
+  // The grow itself (0.7s) is set in main.css (--shot-ease).
+  galleryHoverDelay: 80,
 };
 
 
@@ -366,7 +371,7 @@ const events = new EventTarget();
 
 /* ---------------------------------------------------------------------
    6. 3D TILT ON HOVER
-   Any element with data-tilt (case-study images, tool stack image).
+   Any element with data-tilt (tool stack image).
    Mouse only; touch screens have no hover.
    --------------------------------------------------------------------- */
 (function tiltOnHover() {
@@ -387,6 +392,36 @@ const events = new EventTarget();
       media.style.setProperty("--tilt-x", "0deg");
       media.style.setProperty("--tilt-y", "0deg");
       media.style.setProperty("--tilt-scale", "1");
+    });
+  });
+})();
+
+
+/* ---------------------------------------------------------------------
+   6b. FEATURED CASE STUDY IMAGE ROWS
+   Each [data-gallery] holds 4 images; the .is-active one is wide and in
+   colour (CSS, XL only). Hovering (mouse/pen) or keyboard-focusing an image
+   makes it active; it stays active when the cursor leaves. A touch tap
+   just follows the link to the case study.
+   --------------------------------------------------------------------- */
+(function caseStudyGalleries() {
+  $$("[data-gallery]").forEach((gallery) => {
+    const shots = $$(".cs-card__shot", gallery);
+    let timer = 0;
+
+    const activate = (shot) => {
+      clearTimeout(timer);
+      shots.forEach((s) => s.classList.toggle("is-active", s === shot));
+    };
+
+    shots.forEach((shot) => {
+      shot.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch") return;
+        clearTimeout(timer);
+        timer = setTimeout(() => activate(shot), SETTINGS.galleryHoverDelay);
+      });
+      shot.addEventListener("pointerleave", () => clearTimeout(timer));
+      shot.addEventListener("focus", () => activate(shot));
     });
   });
 })();
