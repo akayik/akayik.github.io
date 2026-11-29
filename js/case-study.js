@@ -1,7 +1,7 @@
 /* =====================================================================
    CASE STUDY SCRIPT
    ---------------------------------------------------------------------
-   Runs after js/main.js (which handles the theme, navbar, top blur,
+   Runs after js/main.js (which handles the navbar, top blur,
    preloader and entrance animations). It reuses main.js's helpers:
    $, $$, root, mqLarge, mqReducedMotion, events, SETTINGS.
 

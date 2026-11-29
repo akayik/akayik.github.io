@@ -1,17 +1,16 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apurba Neupane · UX Designer</title>
   <meta name="description" content="Apurba Neupane is a UX designer who has been designing for humans since 2016: products, experiences, solutions and brands.">
-  <meta name="theme-color" content="#191919">
+  <meta name="theme-color" content="#FBFBFB">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
   <!--
-    THEME BOOTSTRAP
-    Runs before anything is painted so a visitor who picked light mode never sees a dark flash.
-    It also adds the "js" class, which lets the CSS hide things that JavaScript will animate in
+    BOOTSTRAP
+    Runs before anything is painted. It adds the "js" class, which lets the CSS hide things that JavaScript will animate in
     (if JavaScript is off, everything simply stays visible).
     This is the only inline script; it has to be inline to run this early.
   -->
@@ -21,10 +20,6 @@
       root.classList.add('js', 'is-loading');
       // Failsafe: never keep the page locked behind the preloader for more than 6 seconds
       setTimeout(function () { root.classList.remove('is-loading'); }, 6000);
-      try {
-        var saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-      } catch (e) { /* storage blocked: keep the default dark theme */ }
     })();
   </script>
 
@@ -35,20 +30,21 @@
 
   <!-- Cache-busting: bump ?v= on every CSS/JS link (all 7 pages) whenever
        those files change, so browsers fetch the new versions. -->
-  <link rel="stylesheet" href="css/tokens.css?v=20261108">
-  <link rel="stylesheet" href="css/main.css?v=20261108">
-  <script src="js/main.js?v=20261108" defer></script>
+  <link rel="stylesheet" href="css/tokens.css?v=20261129">
+  <link rel="stylesheet" href="css/main.css?v=20261129">
+  <script src="js/lens-flare.js?v=20261129" defer></script>
+  <script src="js/main.js?v=20261129" defer></script>
 </head>
 
 <body>
   <!-- =========================================================
        ICON SPRITE: every icon is defined once here and reused with <use href="#id">.
-       Icons use "currentColor", so they take their colour from CSS (and follow the theme).
+       Icons use "currentColor", so they take their colour from CSS.
        ========================================================= -->
   <svg class="sprite" aria-hidden="true" focusable="false">
     <symbol id="logo" viewBox="0 0 133 69"><g fill="currentColor"><path d="M18.2001 23.2C18.0001 23.2 17.3001 23.8 17.1001 23.5C16.9001 23.1 16.2001 19.7 14.4001 19.7C12.6001 19.7 5.30006 27.9 4.30006 35.4C3.30006 42.9 12.4001 30 14.2001 27.1C16.0001 24.2 19.3001 19.7 20.7001 19.8C22.1001 19.9 21.2001 24.1 20.7001 27C20.2001 29.8 19.7001 35.1 20.5001 35.1C21.3001 35.1 25.8001 30.8 29.0001 22.9C32.2001 15 35.5001 5.4 36.0001 5C36.5001 4.6 37.6001 3.3 38.7001 3.4C39.8001 3.6 40.3001 4.8 39.5001 7C38.5001 9.1 32.3001 25 32.3001 25L30.8001 25.6C30.8001 25.6 39.5001 15.3 43.1001 15.4C46.7001 15.5 43.6001 20 40.7001 22.8C37.8001 25.6 31.8001 31 31.8001 31L26.8001 36.8L27.6001 31.6L31.2001 28.5C31.2001 28.5 36.6001 28.6 41.3001 33C46.0001 37.4 51.4001 42.6 53.6001 44.1C55.8001 45.6 57.6001 47 56.5001 48.4C55.4001 49.8 52.4001 50.2 50.4001 48.7C48.4001 47.2 43.8001 43.9 41.2001 41.2C38.6001 38.5 34.2001 34.3 31.2001 33.8C28.2001 33.3 28.3001 32.4 28.3001 32.4L31.5001 32.6C31.5001 32.6 31.6001 34.2 29.2001 37.2C26.8001 40.2 24.4001 40.9 23.9001 39.8C23.4001 38.7 24.3001 33.4 24.3001 33.4L25.3001 34.8C25.3001 34.8 22.5001 39.6 18.2001 39.3C13.9001 39 14.9001 33.8 15.5001 28.6C16.7001 28.4 16.7001 29.1 16.7001 29.1C16.7001 29.1 9.40006 41.8 2.50006 41.7C-4.39994 41.5 4.10006 16 15.8001 16C19.6001 16 20.4001 18 19.7001 20.6C19.0001 23.2 18.2001 23.2 18.2001 23.2Z"/><path d="M57.0999 15C55.8999 15.3 48.4999 19.5 48.0999 28.6C47.5999 37.5 55.1999 30 58.4999 25.2C57.6999 22.8 56.8999 24.6 56.8999 24.6C56.8999 24.6 55.5999 34.6 61.8999 35C68.2999 35.3 72.4999 25 72.4999 25L69.6999 26.1C69.6999 26.1 68.4999 34 75.3999 34C82.2999 34 88.8999 25.9 89.5999 21C90.1999 16.2 84.1999 17 80.8999 29.1C77.5999 41.2 70.9999 63 70.9999 66.2C70.9999 69.4 72.4999 69.5 73.9999 68.4C75.4999 67.2 76.2999 66.6 76.5999 61.6C76.8999 56.6 81.5999 41.2 82.7999 37.2C83.9999 33.1 86.8999 22.7 86.8999 22.7C86.8999 22.7 80.8999 30.2 78.0999 29.6C75.2999 29 74.8999 26.9 74.8999 23.7C74.8999 20.5 74.7999 18.6 72.8999 19.9C71.0999 21.1 69.9999 22.3 69.6999 25.7C70.8999 25.5 71.2999 23 71.2999 23C71.2999 23 69.6999 24.9 67.8999 27.3C66.0999 29.7 63.5999 31.8 62.8999 29.1C62.1999 26.4 63.2999 18.9 62.6999 18C62.0999 17.1 59.5999 16.1 58.3999 18.6C55.4999 25.3 51.5999 28.7 51.5999 28.7L53.3999 28.8C53.3999 28.8 51.4999 27.6 52.4999 24.4C53.0999 22.5 54.4999 18.9 55.5999 19.1C56.6999 19.3 57.4999 20.4 58.2999 19.7C59.0999 19 60.1999 14.1 57.0999 15Z"/><path d="M96.8 4.5C96.8 4.5 96 4.7 95.2 5.4C94 6.3 92.5 7.9 92.6 10.5C92.7 14.8 98.1 13.2 100.1 9.7C102.3 6.3 102.3 0.700001 94.8 0.100001C87.4 -0.399999 87.2 5.1 88.8 4.8C90.4 4.6 93.1 3.2 95.9 6C97.7 5.7 96.8 4.5 96.8 4.5Z"/><path d="M96.6 16.2C94.9 16.4 93.8 17.2 92.9 22.8C92 28.4 91.2 33.8 92.4 33.9C93.5 34 96.2 33.7 96.6 28.8C97 24 97.7 18.9 97.6 17.9C97.4 16.9 97.2 16.2 96.6 16.2Z"/><path d="M109.5 7.8C108 7.8 106.6 9.6 105.9 13.6C105.4 17.6 102.1 27.5 101.8 28.4C101.5 29.3 101.5 30 102.8 29.9C104.1 29.8 105 29.5 106.6 27.2C109.4 24.5 112.4 22.8 113.5 21.4C114.6 20 116.1 18.4 115.7 17.6C115.3 16.8 114.3 16.4 113.4 16.8C112.5 17.2 108.8 19.5 108 20C107.4 20.5 108.4 22.4 108.4 22.4L109.5 20.2C109.5 20.2 110.4 14.2 110.6 11.7C110.8 9.3 110.8 7.8 109.5 7.8Z"/><path d="M104.8 27.1C104.8 27.1 108.1 27.2 116.5 32.4C124.9 37.6 129.6 40.8 131.4 39.1C133.1 37.5 133.6 34.7 132.6 34.5C131.7 34.3 131 34.7 129.9 35.4C128.8 36.1 131.3 36.3 131.3 36.3L131.7 35.2C131.7 35.2 115.9 24.9 109.1 24.4C105.1 25.9 104.8 27.1 104.8 27.1Z"/><path d="M63.4999 47.4C63.9999 46.5 69.3999 39.2 97.6999 41.5C110 42.7 123.2 49.1 122.8 51.4C122.4 53.7 119.9 53.2 117.6 52C115.3 50.8 106.1 46 91.7999 44.8C77.4999 43.6 68.4999 46.4 65.9999 47.7C63.3999 48.9 62.8999 48.2 63.4999 47.4Z"/></g></symbol>
 
-    <!-- Thin line arrow used by "Case Study" links (same as the case study "Go Back" arrow) -->
+    <!-- Thin line arrow used by "Case Study" links -->
     <symbol id="arrow" viewBox="0 0 40 14"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M1 7h38M32.5 1 39 7l-6.5 6"/></symbol>
 
     <!-- Down arrow in a circle ("Scroll for case studies") -->
@@ -67,10 +63,11 @@
   </svg>
 
   <!-- =========================================================
-       PRELOADER (inspired by akayik.com): logo + a small sliding bar.
-       Slides out to the right once the page has loaded.
+       PRELOADER: the hero's flat blue, then the logo + a small sliding bar.
+       Once the page has loaded, the blue settles into the hero card's frame
+       (js/main.js, 10). The case study pages keep the original preloader.
        ========================================================= -->
-  <div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader preloader--hero" id="preloader" aria-hidden="true">
     <div class="preloader__panel preloader__panel--back"></div>
     <div class="preloader__panel preloader__panel--front">
       <svg class="preloader__logo" viewBox="0 0 133 69" aria-hidden="true"><use href="#logo"></use></svg>
@@ -90,50 +87,91 @@
   </div>
 
   <!-- =========================================================
-       NAVBAR: centered logo + Light / Dark toggle
+       NAVBAR: logo on the left. Hidden while the hero card is on screen
+       (the card has its own logo); appears once the card has scrolled past.
        ========================================================= -->
   <header class="navbar" id="navbar">
     <div class="container navbar__inner">
       <a class="navbar__logo" href="#top" aria-label="Akayik, back to top">
         <svg class="logo" viewBox="0 0 133 69" aria-hidden="true"><use href="#logo"></use></svg>
       </a>
-
-      <!-- On small/medium screens a tap anywhere on this toggle switches the theme.
-           On large screens only the inactive word is clickable. -->
-      <div class="theme-toggle" id="theme-toggle" role="group" aria-label="Colour theme">
-        <button class="theme-toggle__option" type="button" data-theme-option="light" data-label="Light">Light</button>
-        <span class="theme-toggle__divider" aria-hidden="true">/</span>
-        <button class="theme-toggle__option" type="button" data-theme-option="dark" data-label="Dark">Dark</button>
-      </div>
     </div>
   </header>
 
   <main id="main" class="page">
     <!-- =========================================================
          HERO CARD
-         A card with the moving gradient, flush with the top of the screen
-         (rounded bottom corners, margins on the sides and bottom). It starts
-         (almost) full screen; while scrolling, its top stays put and its
+         A blue "winter sky" card with a lens flare, filling the screen minus
+         a margin on all sides. While scrolling, its top stays put and its
          height shrinks at the scroll rate, so the title scales down and the
-         next section rises in below. When the text reaches the blur zone
-         under the navbar, it scrolls away normally. See js/main.js (6).
+         next section rises in below. When the text reaches the logo zone at
+         the top, it scrolls away normally. See js/main.js (5).
          ========================================================= -->
     <div class="hero-card-wrap" id="top">
       <section class="hero-card" id="hero-card" aria-label="Introduction">
-        <!-- Background: moving gradient + page-colour fade (drawn by js/main.js) -->
-        <canvas class="hero-card__gradient" id="hero-gradient" aria-hidden="true"></canvas>
+        <!-- LENS FLARE (js/lens-flare.js). The sun stays put; the ghosts follow
+             the cursor as if it were the camera. To change the look, open the
+             lens flare playground, then paste its "Copy embed code" here (keep
+             class, id and "dormant": the intro uses them). "scale" is the size
+             on wide screens; js/main.js enlarges it on tall, narrow screens. -->
+        <lens-flare class="hero-card__flare" id="hero-flare" light-x="0.834" light-y="0.241" intensity="0.75" scale="0.9" dormant>
+          <script type="application/json">
+            [
+              {"name":"Wide halo","type":"glow","k":1,"size":0.75,"color":"#ffcf94","core":"#ffffff","opacity":0.16,"falloff":3},
+              {"name":"Sun glow","type":"glow","k":1,"size":0.3,"color":"#fff0d2","core":"#ffffff","opacity":0.9},
+              {"name":"Sun core","type":"glow","k":1,"size":0.07,"color":"#ffffff","core":"#ffffff","opacity":1,"falloff":9},
+              {"name":"Horizontal streak","type":"streak","k":1,"size":0.9,"aspect":0.018,"color":"#bfe4ff","opacity":0.15},
+              {"name":"Starburst","type":"starburst","k":1,"size":0.3,"rays":12,"color":"#eef8ff","opacity":0.26,"thickness":1.3,"seed":11},
+              {"name":"Sun rainbow halo","type":"ring","k":1,"size":0.1,"radius":0.78,"width":0.13,"fill":0,"colors":["#ff8a4a","#ffe07a","#7dffc4","#5aa8ff"],"opacity":0.05,"tint":0.12,"tintBlend":"color"},
+              {"name":"Spark (warm)","type":"disc","k":0.88,"size":0.012,"color":"#ffc890","rim":"#ff8a30","center":0.9,"opacity":0.45,"tint":0.3,"tintBlend":"color","softness":0.7},
+              {"name":"Spark (pale)","type":"disc","k":0.82,"size":0.008,"color":"#ffe6c8","rim":"#ffb870","center":0.9,"opacity":0.4,"softness":0.7},
+              {"name":"Cyan diamond","type":"poly","k":1.32,"size":0.055,"sides":4,"color":"#c8f6ff","rim":"#5fe3ff","opacity":0.45,"tint":0.15,"bias":0.35},
+              {"name":"Teal diamond","type":"poly","k":1.55,"size":0.06,"sides":4,"color":"#7ff2f0","rim":"#14d3d8","opacity":0.4,"tint":0.15,"bias":0.35},
+              {"name":"Teal diamond (far)","type":"poly","k":1.7,"size":0.062,"sides":4,"color":"#8af0e6","rim":"#21c6c0","opacity":0.3,"tint":0.25,"bias":0.35},
+              {"name":"Amber diamond","type":"poly","k":1.85,"size":0.066,"sides":4,"color":"#ffb14a","rim":"#ff7f0f","opacity":0.3,"tint":0.36,"tintBlend":"color","bias":0.35},
+              {"name":"Orange diamond","type":"poly","k":2.2,"size":0.07,"sides":4,"color":"#ffa040","rim":"#ff6a00","opacity":0.22,"tint":0.25,"tintBlend":"color","bias":0.35},
+              {"name":"Haze veil","type":"streak","k":0.45,"size":1.1,"aspect":0.22,"align":true,"color":"#ffe6cc","opacity":0.05,"falloff":2.5},
+              {"name":"Warm disc","type":"disc","k":0.62,"size":0.085,"color":"#ffb870","rim":"#ff7a20","center":0.65,"opacity":0.3,"tint":0.1,"tintBlend":"color","softness":0.55,"bias":0.6},
+              {"name":"Big gold disc","type":"disc","k":0.42,"size":0.16,"color":"#ffe08a","rim":"#e0a830","center":0.75,"opacity":0.1,"tint":0.2,"tintBlend":"color","softness":0.45,"bias":0.65},
+              {"name":"Pale gold disc","type":"disc","k":0.3,"size":0.05,"color":"#fff0b8","rim":"#e8c060","center":0.7,"opacity":0.14,"tint":0.15,"tintBlend":"color","softness":0.5,"bias":0.6},
+              {"name":"Octagon ghost","type":"poly","k":0.2,"size":0.09,"sides":8,"rotation":22.5,"color":"#eaf2ff","rim":"#cfe0ff","center":0.75,"opacity":0.14,"softness":0.55,"bias":0.45},
+              {"name":"Pink dot","type":"disc","k":0.1,"size":0.014,"color":"#ffc0e6","rim":"#ff6ac8","center":0.8,"opacity":0.35,"tint":0.3,"tintBlend":"color","softness":0.6,"bias":0.4},
+              {"name":"Teal dot","type":"disc","k":0.03,"size":0.022,"color":"#a8f6e4","rim":"#2fd8b0","center":0.7,"opacity":0.3,"tint":0.3,"softness":0.6,"bias":0.4},
+              {"name":"Orange dot","type":"disc","k":-0.22,"size":0.018,"color":"#ffa850","rim":"#ff6a00","center":0.9,"opacity":0.2,"tint":0.5,"tintBlend":"color","softness":0.7},
+              {"name":"Green dot","type":"disc","k":-0.3,"size":0.016,"color":"#c0f59a","rim":"#5fd84a","center":0.8,"opacity":0.3,"tint":0.35,"tintBlend":"color","softness":0.6,"bias":0.4},
+              {"name":"Blue dot","type":"disc","k":-0.4,"size":0.02,"color":"#a8ccff","rim":"#4a8cff","center":0.8,"opacity":0.3,"tint":0.3,"softness":0.6,"bias":0.4},
+              {"name":"Spectral ring","type":"ring","k":-0.35,"size":0.3,"colors":["#4aa8ff","#7dffc4","#ffd36b","#ff7a59"],"opacity":0.1,"tint":0.12,"bias":0.5},
+              {"name":"Amber disc","type":"disc","k":-0.5,"size":0.07,"color":"#ffc870","rim":"#ff9a30","center":0.6,"opacity":0.12,"tint":0.25,"tintBlend":"color","softness":0.55,"bias":0.6},
+              {"name":"Rainbow crescent","type":"crescent","k":-0.6,"size":0.55,"opacity":0.32,"tint":0.45,"tintBlend":"color","seed":3},
+              {"name":"Olive wash","type":"disc","k":-0.65,"size":0.2,"color":"#e6e89a","rim":"#b8c84a","center":0.9,"opacity":0.06,"tint":0.12,"tintBlend":"color","softness":0.9,"bias":0.5},
+              {"name":"Outline ring","type":"ring","k":-0.75,"size":0.36,"radius":0.93,"width":0.025,"fill":0.015,"color":"#e2f0ff","opacity":0.06,"bias":0.5},
+              {"name":"Cyan sliver","type":"streak","k":-0.9,"size":0.012,"aspect":4.5,"color":"#9fe2ff","tintColor":"#2fb0ff","opacity":0.2,"tint":0.5,"falloff":3},
+              {"name":"Yellow disc","type":"disc","k":-0.98,"size":0.028,"color":"#fff07a","rim":"#e8c820","center":0.7,"opacity":0.22,"tint":0.3,"tintBlend":"color","softness":0.55,"bias":0.5},
+              {"name":"Olive blob","type":"disc","k":-1.2,"size":0.085,"color":"#d8e04a","rim":"#a6c21a","center":0.8,"opacity":0.14,"tint":0.45,"tintBlend":"color","softness":0.9,"bias":0.5},
+              {"name":"Outline ring (small)","type":"ring","k":-1.35,"size":0.22,"radius":0.92,"width":0.03,"fill":0.02,"colors":["#9fd0ff","#ffd2a0"],"opacity":0.06,"bias":0.5},
+              {"name":"Blue disc","type":"disc","k":-1.55,"size":0.1,"color":"#8ea0ff","rim":"#5a6cff","center":0.8,"opacity":0.08,"tint":0.2,"softness":0.6,"bias":0.5},
+              {"name":"Orange disc","type":"disc","k":-1.95,"size":0.075,"color":"#ff9a40","rim":"#ff5a00","center":0.7,"opacity":0.35,"tint":0.3,"tintBlend":"color","softness":0.6,"bias":0.55},
+              {"name":"Far amber disc","type":"disc","k":-3,"size":0.05,"color":"#ffb347","rim":"#ff8c00","center":0.7,"opacity":0.22,"tint":0.5,"tintBlend":"color","softness":0.6,"bias":0.55}
+            ]
+          </script>
+        </lens-flare>
 
-        <!-- Height of the blur zone at the top of the screen (measured by JS):
+        <!-- Logo zone at the top of the card (measured by JS):
              the compact card keeps its text just below it. -->
         <span class="hero-card__clear" id="hero-clear" aria-hidden="true"></span>
+        <div class="hero-card__top">
+          <div class="container">
+            <svg class="logo hero-card__logo" viewBox="0 0 133 69" role="img" aria-label="Akayik" data-intro><use href="#logo"></use></svg>
+          </div>
+        </div>
 
         <!-- Text, anchored to the card's bottom -->
         <div class="hero-card__inner">
-          <div class="container hero-card__content" data-reveal>
+          <div class="container hero-card__content">
             <div class="grid">
-              <p class="hero-card__greeting" id="hero-greeting">Hi there. I’m <strong>Apurba</strong> 👋</p>
-              <h1 class="hero-card__title" id="hero-title">I build for the people beyond <span class="hero-card__title-muted">the meeting room</span></h1>
-              <p class="hero-card__text">I am a UX designer based in Germany and for the last decade, I’ve taken briefs into the field. I’ve listened to the people who I’m designing for and created products that fit their day. All while making sure that business goals are met along the way.</p>
+              <p class="hero-card__greeting" id="hero-greeting" data-intro>Hi there. I’m <strong>Apurba</strong> 👋</p>
+              <h1 class="hero-card__title" id="hero-title" data-intro>I make <span class="hero-card__title-strong">digital solutions</span><br class="hero-card__break"> that work like <span class="hero-card__title-strong">art</span></h1>
+              <p class="hero-card__text" data-intro>I am a Germany based UX designer. And for the last decade, I’ve taken briefs into the field. I’ve listened to the people who I’m designing for and created products that fit their day. All while making sure that business goals are met along the way.</p>
             </div>
           </div>
         </div>
@@ -545,16 +583,46 @@
         </div>
       </div>
     </section>
+
+    <!-- =========================================================
+         A PLACE TO REST
+         A long card at content width: the page colour fades into the hero's
+         blue, then prayer flags from Nepal blow in the wind, with a second
+         lens flare (same layers as the hero's, via layers-from). The sun
+         blooms the first time the card comes into view (js/main.js, 5c).
+         ========================================================= -->
+    <section class="rest" id="rest" aria-label="A place to rest">
+      <div class="container">
+        <div class="rest__card" id="rest-card">
+          <!-- Reduced motion: a still frame instead of the animation -->
+          <picture class="rest__flags">
+            <source srcset="assets/img/prayer-flags-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="assets/img/prayer-flags.gif" width="1920" height="600" loading="lazy" decoding="async"
+                 alt="Hand-drawn Tibetan prayer flags in red, green, yellow, blue and white, fluttering on two strings against a blue sky">
+          </picture>
+
+          <!-- The sun sits above the flags (light-x / light-y are fractions of the
+               whole card); rest-x / rest-y keep the flare centred on the card's
+               last screen while the cursor isn't over it. -->
+          <lens-flare class="rest__flare" id="rest-flare" layers-from="#hero-flare"
+                      light-x="0.745" light-y="0.6" rest-x="0.5" rest-y="0.667"
+                      intensity="0.75" scale="0.9" dormant></lens-flare>
+
+          <p class="rest__text">Fellow traveller, feel free to rest here for a while.<br>
+            Here’s a peaceful breeze from the mountains of my homeland, Nepal.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =========================================================
-       FOOTER: minimal on purpose
+       FOOTER: minimal on purpose (blue on the landing page, under the rest card)
        ========================================================= -->
-  <footer class="footer">
+  <footer class="footer footer--blue">
     <div class="container footer__inner">
       <svg class="footer__logo" viewBox="0 0 133 69" aria-hidden="true"><use href="#logo"></use></svg>
-      <p class="footer__copy">© 2026 Apurba Neupane</p>
-      <a class="footer__link" href="https://www.linkedin.com/in/akayik/" target="_blank" rel="noopener"><span class="cta__label">LinkedIn</span></a>
+      <p class="footer__copy">© 2026 Apurba Neupane <span class="footer__sep" aria-hidden="true">|</span>
+        <a class="footer__link" href="https://www.linkedin.com/in/akayik/" target="_blank" rel="noopener"><span class="cta__label">LinkedIn</span></a></p>
     </div>
   </footer>
 </body>

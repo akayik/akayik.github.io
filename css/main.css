@@ -8,7 +8,7 @@
     3. Shared components (eyebrow, section heading, dividers, tags,
        "Case Study" link, "See More" button, dots)
     4. Preloader
-    5. Gradual blur + navbar + theme toggle
+    5. Gradual blur + navbar
     6. Hero card (gradient card that shrinks on scroll)
     7. Featured case studies
     8. Experience
@@ -17,6 +17,7 @@
    11. Tool stack
    12. Skillset
    13. More about me
+  13b. A place to rest
    14. Footer
    15. Entrance animations
    16. Reduced motion
@@ -54,7 +55,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  transition: background-color var(--dur-base) ease, color var(--dur-base) ease;
 }
 
 /* While the preloader is showing, the page can't scroll */
@@ -369,6 +369,33 @@ html.js .preloader { display: block; pointer-events: auto; }
   .preloader__logo { width: 8rem; }
 }
 
+/* ---- Landing page variant: the hero's blue ----
+   Flat blue first; the logo and bar fade in a moment later (JS adds
+   .is-shown). When the page has loaded they fade out (.is-done) and the
+   blue settles into the hero card's frame: JS animates the clip-path from
+   the full screen to the card's exact rectangle and corners, then removes
+   the preloader, revealing the real card underneath. */
+.preloader--hero .preloader__panel--back { display: none; }
+.preloader--hero .preloader__panel--front {
+  background: var(--surface-hero);
+  clip-path: inset(0 round 0);
+  transition: clip-path var(--settle, 1s) var(--ease-in-out), opacity 0.4s ease;
+}
+.preloader--hero .preloader__logo { color: var(--text-on-hero); }
+.preloader--hero .preloader__bar { background: var(--text-on-hero-muted); }
+.preloader--hero .preloader__bar-fill { background: var(--text-on-hero); }
+.preloader--hero .preloader__logo,
+.preloader--hero .preloader__bar {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.preloader--hero.is-shown .preloader__logo,
+.preloader--hero.is-shown .preloader__bar { opacity: 1; }
+.preloader--hero.is-done .preloader__logo,
+.preloader--hero.is-done .preloader__bar { opacity: 0; transition-duration: 0.35s; }
+/* The panel doesn't slide out like the case study preloader */
+.preloader--hero.is-done .preloader__panel--front { transform: none; }
+
 
 /* =====================================================================
    5. GRADUAL BLUR + NAVBAR + THEME TOGGLE
@@ -388,28 +415,18 @@ html.js .preloader { display: block; pointer-events: auto; }
   z-index: 20;
   height: var(--blur-height);
   pointer-events: none;
-  transition: height 0.5s var(--ease-out);
+  transition: height 0.5s var(--ease-out), opacity 0.6s ease;
 }
 html[data-nav="hidden"]  .top-blur { --blur-height: calc(var(--blur-base) * 0.9); }  /* scrolling down */
 html[data-nav="visible"] .top-blur { --blur-height: calc(var(--blur-base) * 1.2); }  /* scrolling up */
 
-/* Tint in the page colour (dark or light), strongest at the very top, so the
-   navbar stays readable over any text scrolling underneath */
+/* Tint in the page colour, strongest at the very top, so the navbar stays
+   readable over text scrolling underneath. Many small stops make an eased
+   fade with no visible "corner" in the middle. */
 .top-blur::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom,
-              color-mix(in srgb, var(--surface-page) 85%, transparent) 0%,
-              color-mix(in srgb, var(--surface-page) 55%, transparent) 45%,
-              transparent 100%);
-  transition: background-color var(--dur-base) ease;
-}
-
-/* Light mode: a stronger page-colour tint, so text scrolling underneath
-   doesn't compete with the navbar. Many small stops make an eased fade
-   with no visible "corner" in the middle. */
-:root[data-theme="light"] .top-blur::before {
   background: linear-gradient(to bottom,
               color-mix(in srgb, var(--surface-page) 97%, transparent) 0%,
               color-mix(in srgb, var(--surface-page) 94%, transparent) 15%,
@@ -422,10 +439,10 @@ html[data-nav="visible"] .top-blur { --blur-height: calc(var(--blur-base) * 1.2)
               transparent 100%);
 }
 
-/* Light mode: a faint grain over the tint. Near-white fades only have a few
-   grey levels to work with (#FBFBFB → #FFFFFF has 4), which show as stripes;
-   the grain breaks the stripes up. It's too faint to read as texture. */
-:root[data-theme="light"] .top-blur::after {
+/* A faint grain over the tint. Near-white fades only have a few grey levels
+   to work with (#FBFBFB → #FFFFFF has 4), which show as stripes; the grain
+   breaks the stripes up. It's too faint to read as texture. */
+.top-blur::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -447,25 +464,35 @@ html[data-nav="visible"] .top-blur { --blur-height: calc(var(--blur-base) * 1.2)
 .top-blur__layer:nth-child(5) { backdrop-filter: blur(1rem);      -webkit-backdrop-filter: blur(1rem);      mask-image: linear-gradient(to bottom, #000 0%, transparent 20%);            -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 20%); }
 
 /* ---- Navbar ----
-   Hides while scrolling down, comes back when scrolling up. */
+   Logo on the left on every page. Hides while scrolling down, comes back
+   when scrolling up. */
 .navbar {
   position: fixed;
   inset: 0 0 auto;
   z-index: 30;
   padding-top: var(--nav-pad-top);
   padding-bottom: var(--nav-pad-bottom);
-  transition: transform 0.5s var(--ease-out);
+  transition: transform 0.5s var(--ease-out), opacity 0.6s ease;
 }
 html[data-nav="hidden"] .navbar { transform: translateY(-100%); }
 
 .navbar__inner {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
 }
-.navbar__logo {
-  grid-column: 2;
-  color: var(--text-primary);
+.navbar__logo { color: var(--text-primary); }
+
+/* Landing page: while a blue card (the hero, with its own logo, or the
+   rest card) is under the navbar, the navbar logo and the blur stay out of
+   the way. JS sets data-hero="in" on <html>. They disappear quickly (0.2s)
+   and come back with the slower fade above. A keyboard user tabbing to the
+   navbar still sees it (:focus-visible, so a mouse click on the logo, which
+   scrolls back up to the hero, doesn't keep it showing). */
+html[data-hero="in"] .top-blur,
+html[data-hero="in"] .navbar:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 0.5s, 0.2s;   /* height/transform as before · opacity fast */
 }
 .logo {
   height: var(--logo-height);
@@ -473,97 +500,59 @@ html[data-nav="hidden"] .navbar { transform: translateY(-100%); }
   aspect-ratio: 133 / 69;
 }
 
-/* ---- Light / Dark toggle ---- */
-.theme-toggle {
-  grid-column: 3;
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-  font-size: var(--fs-toggle);
-  line-height: var(--lh-label);
-  color: var(--text-display);
-  /* Generous tap area on small screens (whole toggle is the button there) */
-  min-height: 2.75rem;
-  padding-inline: var(--space-2);
-  margin-right: calc(-1 * var(--space-2));
-  cursor: pointer;
-}
-.theme-toggle__option {
-  display: inline-flex;
-  flex-direction: column;
-  text-align: center;
-  color: var(--text-display);
-  transition: color var(--dur-fast) ease;
-}
-/* Reserve the bold width so switching weight doesn't shift the text */
-.theme-toggle__option::after {
-  content: attr(data-label);
-  font-weight: var(--weight-bold);
-  height: 0;
-  visibility: hidden;
-  overflow: hidden;
-}
-.theme-toggle__option[aria-pressed="true"] {
-  font-weight: var(--weight-bold);
-  color: var(--text-primary);
-  cursor: default;
-}
-@media (hover: hover) {
-  .theme-toggle__option[aria-pressed="false"]:hover { color: var(--text-strong); }
-}
-/* Small & medium: hovering anywhere on the toggle highlights the inactive word */
-@media (hover: hover) and (max-width: 63.999rem) {
-  .theme-toggle:hover .theme-toggle__option[aria-pressed="false"] { color: var(--text-strong); }
-}
-@media (min-width: 64rem) {
-  .theme-toggle { cursor: auto; }
-}
-
 
 /* =====================================================================
    6. HERO CARD
-   A card with the moving "nacre" gradient, flush with the top of the screen.
-   The wrapper is as tall as the starting card. The card sits at the
-   wrapper's bottom; JS sets its height (--card-h), shrinking it at the
-   scroll rate. So its top stays at the top of the screen, its bottom moves
-   up with the page, and once it is compact it scrolls away normally.
-   The navbar and the top blur are the site's own (fixed, independent).
+   A blue "winter sky" card with a lens flare (js/lens-flare.js). It fills
+   the screen minus a margin on all four sides.
+   Shrinking on scroll (js/main.js, 5a): the card keeps its full height and
+   is pinned with position: sticky, so its top (and the logo) can't move;
+   the browser holds it there itself, with no script in the loop. JS cuts
+   it shorter from the bottom with clip-path (--clip-b, the scroll amount),
+   and the text rides on that bottom edge. The wrapper is taller by the
+   shrink distance (--hero-shrink, set once by JS) so the card has room to
+   stick; a matching negative margin keeps the next section right under
+   the visible edge. When the shrink is done, the card scrolls away.
+   The navbar and the top blur are hidden while the card is on screen:
+   the card carries its own logo.
    ===================================================================== */
 .hero-card-wrap {
-  width: var(--hero-card-w);
-  height: var(--hero-card-start-h);
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  height: calc(var(--hero-card-start-h) + var(--hero-card-margin) + var(--hero-shrink, 0px));
+  margin-bottom: calc(-1 * var(--hero-shrink, 0px));
+  padding: var(--hero-card-margin) var(--hero-card-margin) 0;
 }
 
 .hero-card {
-  position: relative;
+  position: sticky;
+  top: var(--hero-card-margin);
   isolation: isolate;
   overflow: hidden;
-  height: var(--card-h, 100%);
-  /* Flush with the top: only the bottom corners are rounded */
-  border-radius: 0 0 var(--radius-image) var(--radius-image);
-  background: var(--surface-page);
-  transition: background-color var(--dur-base) ease;
+  height: var(--hero-card-start-h);
+  border-radius: var(--radius-image);
+  /* The visible card: cut from the bottom while scrolling, corners kept */
+  clip-path: inset(0 0 var(--clip-b, 0px) 0 round var(--radius-image));
+  background: var(--surface-hero);
+  color: var(--text-on-hero);
 }
 
-/* Background: the moving gradient over the page colour, with the
-   page-colour fade from the Figma design, all drawn by js/main.js (section 6)
-   (opacities and fade strength per theme are set there). Always the
-   starting card's size and pinned to the top, so the gradient doesn't
-   stretch while the card shrinks: it is simply cropped. */
-.hero-card__gradient {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  width: 100%;
+/* Lens flare: always the starting card's size and pinned to the top, so
+   the sun stays in its spot while the card shrinks (the card simply crops
+   it) and moves with the card once it scrolls away. Its look is set on the
+   <lens-flare> element in index.html. */
+.hero-card__flare {
+  bottom: auto;
   height: var(--hero-card-start-h);
 }
 
-/* Measuring stick for JS: as tall as the blur zone */
+/* Logo at the top of the card, where the navbar logo sits on other pages */
+.hero-card__top {
+  position: absolute;
+  inset: 0 0 auto;
+  padding-top: var(--nav-pad-top);
+}
+.hero-card__logo { color: var(--text-on-hero); }
+
+/* Measuring stick for JS: the logo zone at the top of the card */
 .hero-card__clear {
   position: absolute;
   top: 0;
@@ -576,6 +565,7 @@ html[data-nav="hidden"] .navbar { transform: translateY(-100%); }
 .hero-card__inner {
   position: absolute;
   inset: auto 0 0;
+  transform: translateY(calc(-1 * var(--clip-b, 0px)));   /* rides on the visible bottom edge */
 }
 
 /* ---- Content: greeting, title, paragraph (anchored to the bottom) ---- */
@@ -588,36 +578,57 @@ html[data-nav="hidden"] .navbar { transform: translateY(-100%); }
 .hero-card__greeting {
   font-size: var(--fs-intro);
   line-height: var(--lh-heading);
-  color: var(--text-primary);
   /* Follows the title down as the title shrinks (JS sets --lift) */
   transform: translateY(var(--lift, 0));
 }
 
 /* The title shrinks with a transform (scaled from its bottom-left corner),
-   so its line breaks never change mid-scroll. */
+   so its line breaks never change mid-scroll. Muted words by default, in
+   Hero/Large SemiBold; the key words are white, in Hero/Large (ExtraBold). */
 .hero-card__title {
   margin-top: var(--space-5);
   font-size: var(--fs-hero-large);
-  font-weight: var(--weight-extrabold);
+  font-weight: var(--weight-semibold);
   line-height: var(--lh-tight);
-  color: var(--text-primary);
+  color: var(--text-on-hero-muted);
   transform-origin: 0 100%;
   transform: scale(var(--title-scale, 1));
 }
-.hero-card__title-muted { color: var(--text-display); }
+.hero-card__title-strong {
+  font-weight: var(--weight-extrabold);
+  color: var(--text-on-hero);
+}
+/* The mockup's line break ("…digital solutions / that feel like art"),
+   from medium screens up. Phones wrap naturally. */
+.hero-card__break { display: none; }
 
 .hero-card__text {
   margin-top: var(--space-6);
   font-size: var(--fs-hero-text);
   line-height: var(--lh-body);
-  color: var(--text-secondary);
 }
 
 @media (min-width: 48rem) {
   .hero-card__text { grid-column: 1 / span 9; }
+  .hero-card__break { display: inline; }
 }
 @media (min-width: 64rem) {
-  .hero-card__text { grid-column: 1 / span 6; }
+  .hero-card__text { grid-column: 1 / span 8; }
+}
+
+/* ---- Intro (after the preloader) ----
+   The logo and texts rise in one after another once the card has settled
+   and the sun has started to bloom. JS sets --intro-delay on each and adds
+   .hero-text-in to <html>. Uses "translate", so it doesn't fight the
+   scroll transforms above. Without JS everything is simply visible. */
+html.js .hero-card [data-intro] {
+  opacity: 0;
+  translate: 0 var(--space-5);
+  transition: opacity 1s ease var(--intro-delay, 0s), translate 1.2s var(--ease-out) var(--intro-delay, 0s);
+}
+html.js.hero-text-in .hero-card [data-intro] {
+  opacity: 1;
+  translate: none;
 }
 
 
@@ -1136,6 +1147,73 @@ html[data-nav="hidden"] .navbar { transform: translateY(-100%); }
 
 
 /* =====================================================================
+   13b. A PLACE TO REST (landing page)
+   Starts two section spacings below "More about me" (the section's own
+   padding + one more). A tall card at content width: the page colour fades
+   into the hero blue over its first 45%, so the sun (60% down) and the
+   flags sit on solid blue. The top has no visible edge: it fades in from
+   the page colour. The navbar and blur hide while it is under them (JS).
+   ===================================================================== */
+.rest { margin-top: var(--section-pad); }
+
+.rest__card {
+  position: relative;
+  isolation: isolate;          /* the flare blends with the card only */
+  overflow: hidden;
+  height: 150svh;              /* a decent scroll: one and a half screens */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* All four corners, like the hero. The top two sit in the page-coloured
+     part of the fade, so only the bottom two show. (Rounding only the
+     bottom corners made Chrome flicker: uneven corners send its clipping of
+     the blended flare layers down a slow, glitchy path.) */
+  border-radius: var(--radius-image);
+  /* Eased fade: many stops, mixed in OKLab so the middle doesn't go grey */
+  background: linear-gradient(to bottom,
+              var(--surface-page) 0%,
+              color-mix(in oklab, var(--surface-page) 92%, var(--surface-hero)) 8%,
+              color-mix(in oklab, var(--surface-page) 72%, var(--surface-hero)) 17%,
+              color-mix(in oklab, var(--surface-page) 46%, var(--surface-hero)) 26%,
+              color-mix(in oklab, var(--surface-page) 22%, var(--surface-hero)) 35%,
+              color-mix(in oklab, var(--surface-page) 6%, var(--surface-hero)) 41%,
+              var(--surface-hero) 45%);
+}
+
+/* Flags: the GIF at the card's width (never wider than its own 1920px,
+   since the card stops at the content width). Phones: a taller crop so
+   the flags stay readable (the sides are cut off). */
+.rest__flags { display: block; }
+.rest__flags img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Its own compositing layer, so each new GIF frame redraws only the
+     flags, not the whole tall card under the flare */
+  will-change: transform;
+}
+@media (max-width: 47.999rem) {
+  .rest__flags img {
+    height: 12.5rem;          /* 200px */
+    object-fit: cover;
+  }
+}
+
+.rest__text {
+  position: relative;
+  padding: var(--space-5) var(--space-5) var(--space-7);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: center;
+  text-wrap: balance;
+  color: var(--text-on-hero);
+}
+@media (min-width: 64rem) {
+  .rest__text { padding-bottom: var(--space-8); }
+}
+
+
+/* =====================================================================
    14. FOOTER
    ===================================================================== */
 .footer {
@@ -1165,6 +1243,34 @@ html[data-nav="hidden"] .navbar { transform: translateY(-100%); }
   font-size: var(--fs-body);  /* Body/Default */
   line-height: var(--lh-body);
   color: var(--text-label);
+}
+
+/* "© 2026 Apurba Neupane | LinkedIn": the link sits inside the © line.
+   Phones: three centred lines (logo, ©, LinkedIn), no divider.
+   From 48rem: © and LinkedIn share one line with a divider. */
+.footer__copy { text-align: center; }
+.footer__copy .footer__link { display: block; }
+.footer__sep { display: none; margin-inline: var(--space-2); }
+@media (min-width: 48rem) {
+  .footer__copy .footer__link { display: inline; }
+  .footer__sep { display: inline; }
+}
+
+/* Landing page: under the rest card, in the hero blue. Phones: stacked
+   like the other footers. From 48rem: one row, logo on the left and the
+   © line on the right. */
+.footer--blue { padding-top: var(--space-6); }
+.footer--blue .footer__logo,
+.footer--blue .footer__copy,
+.footer--blue .footer__link { color: var(--surface-hero); }
+
+@media (min-width: 48rem) {
+  .footer--blue { padding-bottom: var(--space-6); }
+  .footer--blue .footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
 }
 
 /* Hover underline for the LinkedIn link: the label uses .cta__label's 1px line */
@@ -1212,4 +1318,7 @@ html.js .cs-card[data-reveal].is-revealed { transform: none; }
   [data-tilt] { transform: none !important; }
   .quote, .quote.is-active, .quote.is-leaving { transform: none; }
   .preloader__bar-fill { animation: none; transform: translateX(50%); }
+  /* Landing: the blue fades away instead of settling; the hero text simply appears */
+  .preloader--hero .preloader__panel--front { transition: opacity 0.4s ease; }
+  html.js .hero-card [data-intro] { translate: none; transition: opacity 0.4s ease; }
 }

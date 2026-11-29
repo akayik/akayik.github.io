@@ -2,10 +2,11 @@
    CASE STUDY PAGE
    ---------------------------------------------------------------------
    Loaded after tokens.css and main.css, which still provide the reset,
-   grid, preloader, navbar, top blur, footer base and theme colours.
+   grid, preloader, navbar, top blur, footer base and colours.
    Only what is new on case study pages lives here.
 
-    1. Navbar: "Go Back" link
+    1. (Navbar: none of its own since Nov 2026. It is the shared one from
+       main.css, logo on the left; the "Go Back" link was removed.)
     2. Landing (title, carousel, details)
     3. Carousels (landing + sections)
     4. Metrics
@@ -25,57 +26,6 @@
    ===================================================================== */
 
 .cs-page { --col: calc((100cqw - 11 * var(--gutter)) / 12); }
-
-
-/* =====================================================================
-   1. NAVBAR: "GO BACK"
-   Large: arrow + "Go Back". Small/medium: arrow only (label kept for
-   screen readers). Hover: the arrow nudges once, the label underlines.
-   ===================================================================== */
-.back-link {
-  grid-column: 1;
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 2.75rem;          /* comfortable tap area */
-  font-size: var(--fs-toggle);  /* same size as Light / Dark */
-  line-height: var(--lh-label);
-  color: var(--text-primary);
-}
-.back-link__arrow {
-  width: 2.5rem;     /* 40px, as in Figma */
-  height: 0.875rem;
-  flex: none;
-  transform: scaleX(-1);   /* the shared arrow points right; this one points left */
-}
-.back-link__label {
-  /* hover underline, same technique as .cta__label */
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px; /* px: hairline */
-  transition: background-size var(--dur-base) var(--ease-out);
-}
-@media (max-width: 63.999rem) {
-  .back-link__label {
-    position: absolute;
-    width: 1px;  /* px: screen-reader-only pattern */
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-}
-
-@keyframes arrow-nudge-back {
-  0%, 100% { transform: scaleX(-1) translateX(0); }
-  45%      { transform: scaleX(-1) translateX(var(--space-2)); }  /* flipped, so this moves left */
-}
-@media (hover: hover) {
-  .back-link:hover .back-link__label { background-size: 100% 1px; }
-  .back-link:hover .back-link__arrow { animation: arrow-nudge-back 0.7s var(--ease-in-out) 1; }
-}
 
 
 /* =====================================================================

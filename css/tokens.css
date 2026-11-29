@@ -5,7 +5,8 @@
    lives here. Change a value here and it updates everywhere.
 
    Sources:
-   - Colours: "Portfolio - Dark.json" / "Portfolio - Light.json" (+ Graphic/Secondary from Figma)
+   - Colours: "Portfolio - Light.json" (+ Graphic/Secondary from Figma). Light only
+              since Nov 2026 (the dark theme and the toggle were removed).
    - Type:    "textStyles.json" (desktop) and the iPhone 13 & 14 frame (mobile)
    - Spacing: the approved spacing system (10 steps, rem only)
 
@@ -55,24 +56,37 @@
 
 :root {
   /* -------------------------------------------------------------------
-     2. COLOURS: DARK MODE (default)
+     2. COLOURS
+     Oct 2026: section bands darkened so they read against the page
+     (were #FFFFFF / #EEEEEE). The greys below were darkened with them so
+     text keeps its contrast on the section colour (WCAG ratios on
+     Section #EEEEEE in brackets).
      ------------------------------------------------------------------- */
-  --surface-page:      #191919;  /* Surface/Page */
-  --surface-section:   #252525;  /* Surface/Section (alternate section bands) */
-  --surface-tag:       #2F2F2F;  /* Surface/Tag */
+  --surface-page:      #FBFBFB;  /* Surface/Page */
+  --surface-section:   #EEEEEE;  /* Surface/Section (alternate section bands) */
+  --surface-tag:       #DCDCDC;  /* Surface/Tag */
 
-  --text-primary:      #FFFFFF;  /* Text/Primary */
-  --text-strong:       #FFFFFF;  /* Text/Strong (hover) */
-  --text-secondary:    #D3D3D3;  /* Text/Secondary */
-  --text-label:        #D3D3D3;  /* Text/Label (eyebrows, "See More") */
-  --text-display:      #A9A9A9;  /* Text/Display (unselected list items, inactive toggle) */
+  --text-primary:      #5F5F5F;  /* Text/Primary (5.5:1) */
+  --text-strong:       #000000;  /* Text/Strong (hover) */
+  --text-secondary:    #707070;  /* Text/Secondary (4.3:1) */
+  --text-label:        #737373;  /* Text/Label: eyebrows, "See More" (4.1:1) */
+  --text-display:      #7A7A7A;  /* Text/Display: muted words (3.7:1) */
 
-  --graphic-primary:   #D3D3D3;  /* Graphic/Primary (icons, arrows, active dots) */
-  --graphic-secondary: #676767;  /* Graphic/Secondary (borders, dividers, inactive dots, footer) */
+  --graphic-primary:   #808080;  /* Graphic/Primary: icons, arrows, active dots. Must stay
+                                    darker than Graphic/Secondary so active dots differ */
+  --graphic-secondary: #D3D3D3;  /* Graphic/Secondary: borders, dividers, inactive dots */
 
   --status-available:  #8AF32B;  /* Status/Available (current job dot) */
 
-  color-scheme: dark;
+  /* Hero (landing page, Nov 2026): the winter-sky blue, shared by the hero
+     card, the rest card at the end of the page (the background of the
+     prayer-flags GIF) and the landing footer. The muted title words are
+     white at 45% over it. */
+  --surface-hero:      #3C73A9;                 /* Surface/Hero */
+  --text-on-hero:      #FFFFFF;                 /* greeting, strong title words, paragraph, logo */
+  --text-on-hero-muted: rgb(255 255 255 / 0.45); /* "I make", "that work like" (≈ #94B2D0) */
+
+  color-scheme: light;
 
 
   /* -------------------------------------------------------------------
@@ -152,18 +166,17 @@
   --nav-pad-bottom: var(--space-5);
   --nav-height: calc(var(--nav-pad-top) + var(--logo-height) + var(--nav-pad-bottom));
 
-  /* Hero card (landing page). Flush with the top of the screen, margins on
-     the sides and bottom. Width: the screen minus the side margins, capped at
-     1440px (the 1200px content width + 120px each side). Starting height: the
-     screen minus the bottom margin (svh = the height with the mobile browser
-     bars showing, so it doesn't jump while scrolling). JS raises it on short
-     screens so the text always fits below the blur zone. */
+  /* Hero card (landing page). The blue fills the whole screen at any size,
+     minus a margin on all four sides (the white "border"); the text inside
+     keeps the normal container and column widths. Starting height: the
+     screen minus the top and bottom margins (svh = the height with the
+     mobile browser bars showing, so it doesn't jump while scrolling). JS
+     raises it on short screens so the text always fits. */
   --hero-card-margin:  var(--space-5);
-  --hero-card-max-w:   90rem;   /* 1440px */
-  --hero-card-w:       min(100vw - 2 * var(--hero-card-margin), var(--hero-card-max-w));
-  --hero-card-start-h: calc(100svh - var(--hero-card-margin));
-  /* The blur zone at the top of the screen (same formula as .top-blur's
-     --blur-base in main.css). The compact hero card keeps its text below it. */
+  --hero-card-start-h: calc(100svh - 2 * var(--hero-card-margin));
+  /* The logo zone at the top of the hero card (same height as the navbar
+     area, .top-blur's --blur-base in main.css). The compact hero card keeps
+     its text below it. */
   --hero-clear: calc(var(--nav-height) + var(--space-5));
   /* Space under the hero text: card at full size → compact card   64 · 64 · 96 → 20 · 32 · 32 */
   --hero-pad-start: var(--space-7);
@@ -199,7 +212,6 @@
   --fs-toolstack:     var(--fs-m-14);          /* tool stack paragraph          14 · 16 · 16 */
   --fs-skill:         var(--fs-m-14);          /* skill cards                   14 · 16 · 16 */
   --fs-bio:           var(--fs-body);          /* more about me                 16 · 16 · 16 */
-  --fs-toggle:        var(--fs-m-12);          /* Light / Dark                  12 · 12 · 20 */
 
   /* Case study page roles (same small · medium · large pattern) */
   --fs-cs-metric-value: var(--fs-m-28);        /* metric number "27+ → 4 fields" 28 · 28 · 32 */
@@ -214,34 +226,6 @@
   --dur-fast:    0.2s;
   --dur-base:    0.4s;
   --dur-slow:    0.8s;
-}
-
-
-/* ---------------------------------------------------------------------
-   2b. COLOURS: LIGHT MODE
-   --------------------------------------------------------------------- */
-:root[data-theme="light"] {
-  /* Oct 2026: section bands darkened so they read against the page
-     (were #FFFFFF / #EEEEEE). The greys below were darkened with them so
-     text keeps its contrast on the new section colour (WCAG ratios on
-     Section #EEEEEE in brackets). */
-  --surface-page:      #FBFBFB;
-  --surface-section:   #EEEEEE;  /* was #FFFFFF */
-  --surface-tag:       #DCDCDC;  /* was #EEEEEE */
-
-  --text-primary:      #5F5F5F;  /* (5.5:1) */
-  --text-strong:       #000000;
-  --text-secondary:    #707070;  /* was #868686 (4.3:1) */
-  --text-label:        #737373;  /* was #898989 (4.1:1) */
-  --text-display:      #7A7A7A;  /* was #959595 (3.7:1) */
-
-  --graphic-primary:   #808080;  /* was #D3D3D3: arrows/icons were near-invisible (3.4:1), and it
-                                    must stay darker than Graphic/Secondary so active dots differ */
-  --graphic-secondary: #D3D3D3;  /* was #ECECEC, which vanished on the new section colour */
-
-  --status-available:  #8AF32B;
-
-  color-scheme: light;
 }
 
 
@@ -304,7 +288,6 @@
     --fs-tag:           var(--fs-body);
     --fs-cs-metric:     var(--fs-label);
     --fs-cta:           var(--fs-label);
-    --fs-toggle:        var(--fs-label);
     --fs-exp-company:   var(--fs-label);         /* Label/Default/Bold */
     --fs-exp-line:      var(--fs-body-medium);   /* Body/Medium */
     --fs-cs-metric-value: var(--fs-metric);      /* Body/Metric */
@@ -317,17 +300,14 @@
     --container:   75rem;     /* 1200px */
     --section-pad: var(--space-10);
     --fs-hero-large: 5rem;
-    /* Wide screens: the hero card is no taller than 0.6 × its width
-       (about 5:3, close to 16:9); at the 1440px cap that is 864px */
-    --hero-card-start-h: min(100svh - var(--hero-card-margin), var(--hero-card-w) * 0.6);
   }
 }
 
 
 /* ---------------------------------------------------------------------
-   8. FIXED (theme-independent) values
-   The carousel dots sit on top of photos, so they keep the same look in
-   both themes: Graphic/Primary dots on a translucent Surface/Page (dark) pill.
+   8. VALUES ON TOP OF PHOTOS
+   The carousel dots sit on top of photos, so they use their own fixed
+   colours: light dots on a translucent dark pill.
    --------------------------------------------------------------------- */
 :root {
   --overlay-on-image: rgb(25 25 25 / 0.45);  /* Surface/Page (dark) at 45% */
